@@ -30,6 +30,7 @@ base image but creates the final image from an attached secondary disk.
 - `secondary_disk.type` (string) - Secondary disk type (e.g. `network_ssd`).
 - `base_image.parent_id` (string) - Parent for the base image family lookup (default public-images project).
 - `network.subnet_id` (string) - The ID of an existing subnet that will be used to create the instance. If not provided, the plugin will attempt to find the project's default network.
+- `network.security_group_ids` (list(string)) - Existing security groups in the subnet's network to attach to the build VM. An omitted or empty list uses the network's default security group.
 - `network.associate_public_ip_address` (bool) - Allocate a public IP automatically.
 - `network.public_allocation_id` (string) - Preallocated public allocation ID to attach to the instance.
 - `image.labels` (map[string]string) - Labels to apply to the image.

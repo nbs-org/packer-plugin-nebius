@@ -47,6 +47,11 @@ func (s *StepCreateInstance) Run(ctx context.Context, state multistep.StateBag) 
 		}
 	}
 
+	var securityGroups []*computev1.SecurityGroup
+	for _, id := range s.config.NetworkConfig.SecurityGroupIDs {
+		securityGroups = append(securityGroups, &computev1.SecurityGroup{Id: id})
+	}
+
 	cloudInitUserData := s.BuildUserData()
 	if s.config.PackerDebug {
 		ui.Message(fmt.Sprintf("Cloud-init user data:\n%s", cloudInitUserData))
@@ -72,6 +77,7 @@ func (s *StepCreateInstance) Run(ctx context.Context, state multistep.StateBag) 
 					Name:            fmt.Sprintf("packer-%s-interface", uuid.New().String()),
 					IpAddress:       &computev1.IPAddress{},
 					PublicIpAddress: publicIPAddress,
+					SecurityGroups:  securityGroups,
 				},
 			},
 			BootDisk: &computev1.AttachedDiskSpec{
