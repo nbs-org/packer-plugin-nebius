@@ -76,9 +76,10 @@ func (c *BaseImageConfig) Validate() error {
 }
 
 type NetworkConfig struct {
-	SubnetID                 string `mapstructure:"subnet_id"`
-	AssociatePublicIpAddress bool   `mapstructure:"associate_public_ip_address"`
-	PublicAllocationID       string `mapstructure:"public_allocation_id"`
+	SubnetID                 string   `mapstructure:"subnet_id"`
+	SecurityGroupIDs         []string `mapstructure:"security_group_ids"`
+	AssociatePublicIpAddress bool     `mapstructure:"associate_public_ip_address"`
+	PublicAllocationID       string   `mapstructure:"public_allocation_id"`
 }
 
 func (c *NetworkConfig) Validate() error {

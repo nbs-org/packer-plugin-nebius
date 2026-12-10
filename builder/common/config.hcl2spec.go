@@ -126,9 +126,10 @@ func (*FlatInstanceConfig) HCL2Spec() map[string]hcldec.Spec {
 // FlatNetworkConfig is an auto-generated flat version of NetworkConfig.
 // Where the contents of a field with a `mapstructure:,squash` tag are bubbled up.
 type FlatNetworkConfig struct {
-	SubnetID                 *string `mapstructure:"subnet_id" cty:"subnet_id" hcl:"subnet_id"`
-	AssociatePublicIpAddress *bool   `mapstructure:"associate_public_ip_address" cty:"associate_public_ip_address" hcl:"associate_public_ip_address"`
-	PublicAllocationID       *string `mapstructure:"public_allocation_id" cty:"public_allocation_id" hcl:"public_allocation_id"`
+	SubnetID                 *string  `mapstructure:"subnet_id" cty:"subnet_id" hcl:"subnet_id"`
+	SecurityGroupIDs         []string `mapstructure:"security_group_ids" cty:"security_group_ids" hcl:"security_group_ids"`
+	AssociatePublicIpAddress *bool    `mapstructure:"associate_public_ip_address" cty:"associate_public_ip_address" hcl:"associate_public_ip_address"`
+	PublicAllocationID       *string  `mapstructure:"public_allocation_id" cty:"public_allocation_id" hcl:"public_allocation_id"`
 }
 
 // FlatMapstructure returns a new FlatNetworkConfig.
@@ -144,6 +145,7 @@ func (*NetworkConfig) FlatMapstructure() interface{ HCL2Spec() map[string]hcldec
 func (*FlatNetworkConfig) HCL2Spec() map[string]hcldec.Spec {
 	s := map[string]hcldec.Spec{
 		"subnet_id":                   &hcldec.AttrSpec{Name: "subnet_id", Type: cty.String, Required: false},
+		"security_group_ids":          &hcldec.AttrSpec{Name: "security_group_ids", Type: cty.List(cty.String), Required: false},
 		"associate_public_ip_address": &hcldec.AttrSpec{Name: "associate_public_ip_address", Type: cty.Bool, Required: false},
 		"public_allocation_id":        &hcldec.AttrSpec{Name: "public_allocation_id", Type: cty.String, Required: false},
 	}
